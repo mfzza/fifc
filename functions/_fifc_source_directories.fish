@@ -1,5 +1,5 @@
 function _fifc_source_directories -d "Return a command to recursively find directories"
-    if type -q fd
+    if type -q fd || type -q fdfind
         set --local --export fifc_fd_opts -t d
         _fifc_source_files
     else
