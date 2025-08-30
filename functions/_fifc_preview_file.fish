@@ -15,7 +15,9 @@ function _fifc_preview_file -d "Preview the selected file with the right tool de
                 cat "$fifc_candidate"
             end
         case image pdf
-            if type -q chafa
+            if type -q fzf-preview.sh
+                fzf-preview.sh "$fifc_candidate"
+            else if type -q chafa
                 chafa $fifc_chafa_opts "$fifc_candidate"
             else
                 _fifc_preview_file_default "$fifc_candidate"
