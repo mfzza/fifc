@@ -30,7 +30,6 @@ function _fifc
     set -l fzf_cmd "
         _fifc_launched_by_fzf=1 SHELL=fish fzf \
             -d \t \
-            --exact \
             --tiebreak=length \
             --select-1 \
             --exit-0 \
@@ -38,6 +37,7 @@ function _fifc
             --tabstop=4 \
             --multi \
             --reverse \
+            --height=50% \
             --header '$header' \
             --preview '_fifc_action preview {} {q}' \
             --bind='$fifc_open_keybinding:execute(_fifc_action open {} {q} &> /dev/tty)' \
