@@ -30,7 +30,7 @@ function _fifc
     set -l fzf_cmd "
         _fifc_launched_by_fzf=1 SHELL=fish fzf \
             -d \t \
-            --exact \
+            --height=75% \
             --tiebreak=length \
             --select-1 \
             --exit-0 \
@@ -50,7 +50,7 @@ function _fifc
     eval $cmd | while read -l token
         # don't escape '~' for path, `$` for environ
         if string match --quiet '~*' -- $token
-            set -a result (string join -- "" "~" (string sub --start 2 -- $token | string escape))
+            set -a result (eval 'echo' (string join -- "" "~" (string sub --start 2 -- $token | string escape)))
         else if string match --quiet '$*' -- $token
             set -a result (string join -- "" "\$" (string sub --start 2 -- $token | string escape))
         else
